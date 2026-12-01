@@ -23,5 +23,5 @@
 # lisait que *.py/*.ts/*.tsx : un .css n'était JAMAIS ouvert, quoi qu'il
 # contînt. Origine : un @import Google Fonts servi EN PRODUCTION par
 # aiame-services, invisible au garde-fou.
-6558a1be1400cb8f00a8e97580f87f10714402e4f34224b75c74b23fbb784c52  scripts/garde_fous.sh
-a0b6000bc797922e8c082f9556bbb0b52afbc64eaadce07415316a0fe8f38c14  scripts/test_garde_fous.sh
+2eb5d4427c2d1a29b2d3f9e55bb49beb60e67e7203ff5903b8357507e0218add  scripts/garde_fous.sh
+ddbd12224a377ee4a61709a82e1e1730acf839477cb7c673f26988e33ac0f96f  scripts/test_garde_fous.sh

@@ -117,6 +117,78 @@ printf 'Nous refusons openai et anthropic en exécution.\n' > "$FRONTIER_DOC/DOC
 verifier "GF-1 : « openai » dans un .md → pas de violation" \
   0 "OK: no frontier provider" "$FRONTIER_DOC"
 
+# Portée élargie le 2026-10-12 : chaque ajout a son arbre fautif ET sa contre-épreuve.
+V="VIOLATION: frontier provider referenced"
+cas_gf1() {  # cas_gf1 <nom> <fichier relatif à src> <contenu> <intitulé>
+  local t; t="$(arbre "$1")"; mkdir -p "$(dirname "$t/src/$2")"
+  printf '%s\n' "$3" > "$t/src/$2"
+  verifier "GF-1 : $4 → échec" 1 "$V" "$t"
+}
+cas_gf1 gf1_lc    llm.py          'from langchain_openai import ChatOpenAI'        "bibliothèque intermédiaire langchain_openai"
+cas_gf1 gf1_lc2   llm.py          'import langchain_anthropic'                      "langchain_anthropic"
+cas_gf1 gf1_lc3   llm.py          'from langchain_google_genai import X'            "langchain_google_genai"
+cas_gf1 gf1_gg    llm.py          'import google.generativeai as genai'             "google.generativeai"
+cas_gf1 gf1_js    ui.js           'import Anthropic from "@anthropic-ai/sdk";'      "@anthropic-ai/sdk dans un .js"
+cas_gf1 gf1_mjs   ui.mjs          'import { GoogleGenerativeAI } from "@google/generative-ai";' "@google/generative-ai dans un .mjs"
+cas_gf1 gf1_genai ui.cjs          'const g = require("@google/genai");'             "@google/genai dans un .cjs"
+cas_gf1 gf1_jsx   ui.jsx          'import O from "@anthropic-ai/sdk";'              "@anthropic-ai/sdk dans un .jsx"
+cas_gf1 gf1_npm1  ui.js           "import X from 'openai';"                         "spécifieur npm 'openai' entre guillemets simples (identifiant X)"
+cas_gf1 gf1_npm2  ui.cjs          'const o = require("openai");'                    "require(\"openai\")"
+cas_gf1 gf1_npm3  ui.mjs          'const m = await import("openai");'               "import(\"openai\") dynamique"
+cas_gf1 gf1_yml   conf.yml        'base_url: https://api.anthropic.com/v1'          "URL api.anthropic.com dans un .yml"
+cas_gf1 gf1_yaml  conf.yaml       'url: https://api.openai.com/v1'                  "URL api.openai.com dans un .yaml"
+cas_gf1 gf1_j2    conf.yml.j2     'endpoint: https://api.openai.com/v1'             "URL api.openai.com dans un gabarit .j2"
+
+PKG_DEP="$(arbre gf1_pkg)"
+printf '{\n  "dependencies": {\n    "@anthropic-ai/sdk": "^0.30.0"\n  }\n}\n' > "$PKG_DEP/package.json"
+verifier "GF-1 : @anthropic-ai/sdk déclaré dans package.json → échec" \
+  1 "VIOLATION: frontier dependency declared" "$PKG_DEP" "$PKG_DEP/package.json"
+
+PKG_GG="$(arbre gf1_pkg_gg)"
+printf '{\n  "dependencies": {\n    "@google/generative-ai": "^0.2.0"\n  }\n}\n' > "$PKG_GG/package.json"
+verifier "GF-1 : @google/generative-ai déclaré dans package.json → échec" \
+  1 "VIOLATION: frontier dependency declared" "$PKG_GG" "$PKG_GG/package.json"
+
+REQ_LC="$(arbre gf1_req_lc)"
+printf 'fastapi==0.110\nlangchain-openai==0.1.0\n' > "$REQ_LC/requirements.txt"
+verifier "GF-1 : langchain-openai déclaré dans requirements → échec" \
+  1 "VIOLATION: frontier dependency declared" "$REQ_LC" "$REQ_LC/requirements.txt"
+
+REQ_PREFIXE="$(arbre gf1_req_prefixe)"
+printf 'openai-agents==0.1\n' > "$REQ_PREFIXE/requirements.txt"
+verifier "GF-1 : openai-agents (préfixe) déclaré → échec, comme avant l'élargissement" \
+  1 "VIOLATION: frontier dependency declared" "$REQ_PREFIXE" "$REQ_PREFIXE/requirements.txt"
+
+# Contre-épreuves : l'élargissement ne doit PAS lire ce qui n'est pas du code,
+# ni confondre un voisin de nom avec un fournisseur frontière.
+SAIN="$(arbre gf1_voisins)"
+printf 'from langchain_community.vectorstores import FAISS\nfrom langchain_core.documents import Document\n' > "$SAIN/src/rag.py"
+printf 'import { map } from "@google/maps";\nimport x from "@anthropic-labs-foo";\n' > "$SAIN/src/ui.js"
+printf 'image: ghcr.io/aiame/app:1\n' > "$SAIN/src/conf.yml"
+verifier "GF-1 : langchain_community/core, @google/maps, YAML sobre → pas de violation" \
+  0 "OK: no frontier provider" "$SAIN"
+
+NPM_VOISIN="$(arbre gf1_npm_voisin)"
+printf 'import a from "openai-compatible-shim";\nimport b from "./openai.js";\n' > "$NPM_VOISIN/src/ui.js"
+verifier "GF-1 : \"openai-compatible-shim\" et ./openai.js (voisins de nom) → pas de violation" \
+  0 "OK: no frontier provider" "$NPM_VOISIN"
+
+HTML_PROSE="$(arbre gf1_html)"
+printf '<dd>aucun import openai/anthropic/gemini dans le code</dd>\n' > "$HTML_PROSE/src/page.html"
+verifier "GF-1 : « import openai » en prose dans un .html → pas de violation" \
+  0 "OK: no frontier provider" "$HTML_PROSE"
+
+DEP_JS_SDK="$(arbre gf1_dep_js_sdk)"
+mkdir -p "$DEP_JS_SDK/src/node_modules/@anthropic-ai/sdk"
+printf 'import Anthropic from "@anthropic-ai/sdk";\n' > "$DEP_JS_SDK/src/node_modules/@anthropic-ai/sdk/index.js"
+verifier "GF-1 : @anthropic-ai/sdk sous node_modules/ (.js) → pas de violation" \
+  0 "OK: no frontier provider" "$DEP_JS_SDK"
+
+PKG_SAIN="$(arbre gf1_pkg_sain)"
+printf '{\n  "dependencies": {\n    "react": "^18",\n    "@google/maps": "^1"\n  }\n}\n' > "$PKG_SAIN/package.json"
+verifier "GF-1 : package.json sans fournisseur frontière → pas de violation" \
+  0 "OK: no frontier provider" "$PKG_SAIN" "$PKG_SAIN/package.json"
+
 # --- GF-2 secrets dans l'arbre (bloquant) ------------------------------------
 SECRET="$(arbre gf2)"
 printf 'TOKEN=abc\n' > "$SECRET/.env"
@@ -210,6 +282,32 @@ printf '# robots.txt verifie\nrequests.get("https://eshop.wurth.fr/catalogue")\n
 printf -- '- un-autre-domaine.example.com\n' > "$GF5_MANIFESTE_INCOMPLET/SOURCES.md"
 verifier "GF-5 : SOURCES.md existe mais ne nomme pas le domaine cité → échec" \
   1 "VIOLATION: domaine eshop.wurth.fr .* absent de" "$GF5_MANIFESTE_INCOMPLET"
+
+# Trouvé en direct le 2026-10-02 sur aiame-workspace : un dépôt frère est
+# PHYSIQUEMENT à côté du dépôt scanné (rule 3 — ignoré par git, pas absent du
+# disque), chacun avec son propre SOURCES.md au même niveau. `find . -maxdepth
+# 2` sans frontière de dépôt choisissait un manifeste ARBITRAIRE (ordre du
+# disque, non stable) -- a bloqué tout push, le domaine réel étant déclaré
+# dans LE BON manifeste, jamais lu. Deux cas : (a) le bon manifeste existe et
+# déclare le domaine → doit passer MÊME SI un frère a son propre SOURCES.md
+# à côté ; (b) le dépôt scanné n'a PAS de manifeste → doit toujours échouer,
+# jamais emprunter celui d'un frère même s'il nomme le même domaine.
+GF5_FRERE_OK="$(arbre gf5_frere_ok)"
+printf '# robots.txt verifie\nrequests.get("https://eshop.wurth.fr/catalogue")\ntime.sleep(2)\n' >> "$GF5_FRERE_OK/src/app.py"
+printf -- '- eshop.wurth.fr\n' > "$GF5_FRERE_OK/SOURCES.md"
+mkdir -p "$GF5_FRERE_OK/frere-adjacent"
+git -C "$GF5_FRERE_OK/frere-adjacent" init -q
+printf -- '- un-domaine-sans-rapport.example.com\n' > "$GF5_FRERE_OK/frere-adjacent/SOURCES.md"
+verifier "GF-5 : SOURCES.md correct présent, un dépôt frère adjacent a le SIEN → pas de violation" \
+  0 "OK: no third-party fetch" "$GF5_FRERE_OK"
+
+GF5_FRERE_SEUL="$(arbre gf5_frere_seul)"
+printf '# robots.txt verifie\nrequests.get("https://eshop.wurth.fr/catalogue")\ntime.sleep(2)\n' >> "$GF5_FRERE_SEUL/src/app.py"
+mkdir -p "$GF5_FRERE_SEUL/frere-adjacent"
+git -C "$GF5_FRERE_SEUL/frere-adjacent" init -q
+printf -- '- eshop.wurth.fr\n' > "$GF5_FRERE_SEUL/frere-adjacent/SOURCES.md"
+verifier "GF-5 : AUCUN SOURCES.md dans ce dépôt, seulement chez un frère adjacent → échec, jamais emprunté" \
+  1 "VIOLATION: .* aucun SOURCES.md" "$GF5_FRERE_SEUL"
 
 # Contre-épreuve : les trois conditions réunies doivent passer.
 GF5_COMPLET="$(arbre gf5_complet)"
