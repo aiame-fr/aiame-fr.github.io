@@ -31,15 +31,30 @@ EXCLURE_DEPS=(
 # GF-5 ne lisait ni .css ni .html — élargir la portée l'a rendue visible.
 
 echo "== GF-1 frontier-in-execution (blocking) =="
-if grep -rn -iE 'from openai|import openai|import anthropic|from anthropic|api\.openai\.com|api\.anthropic\.com|generativelanguage\.googleapis' \
+# Portée élargie le 2026-10-12 (voir DECISION-2026-10-12-gf1-portee.md). Mesuré par
+# la galaxie IA : le garde ne lisait que .py/.ts/.tsx/.rs et quatre motifs —
+# un import par une bibliothèque intermédiaire (langchain_openai), un SDK npm
+# (@anthropic-ai/, @google/generative-ai) ou un fichier .js/.mjs lui passait
+# sous le nez. Aucune HTML ni .md : de la prose qui DIT « aucun import openai »
+# n'est pas un import (contre-épreuve dans test_garde_fous.sh).
+GF1_MOTIFS='from openai|import openai|import anthropic|from anthropic|api\.openai\.com|api\.anthropic\.com|generativelanguage\.googleapis'
+GF1_MOTIFS="$GF1_MOTIFS"'|langchain_(openai|anthropic|google_genai|google_vertexai)|@anthropic-ai/|@google/generative-ai|@google/genai|google\.generativeai'
+# Spécifieur npm entre guillemets (import X from 'openai', require("openai")) :
+# « import openai » ne le voit que si l'identifiant s'appelle OpenAI.
+GF1_MOTIFS="$GF1_MOTIFS"'|(from|require\(|import\(|import)[[:space:]]*["'"'"']openai["'"'"']'
+if grep -rn -iE "$GF1_MOTIFS" \
     "$SRC" --include='*.py' --include='*.ts' --include='*.tsx' --include='*.rs' \
+    --include='*.js' --include='*.mjs' --include='*.cjs' --include='*.jsx' \
+    --include='*.yml' --include='*.yaml' --include='*.j2' \
     "${EXCLURE_DEPS[@]}"; then
   echo "VIOLATION: frontier provider referenced in runtime code"; FAIL=1
 else
   echo "OK: no frontier provider in runtime code"
 fi
+# Dépendances déclarées (préfixe, comme avant : « openai-agents » compte) :
+# requirements/pyproject (nom en début de ligne) ET package.json (clé JSON), y compris les paquets d'intégration langchain.
 for f in "$@"; do
-  if [ -f "$f" ] && grep -iE '^\s*(openai|anthropic|google-generativeai)' "$f"; then
+  if [ -f "$f" ] && grep -iE '^\s*"?(openai|anthropic|google-generativeai|@anthropic-ai/|@google/generative-ai|@google/genai|langchain[-_](openai|anthropic|google-genai|google-vertexai))' "$f"; then
     echo "VIOLATION: frontier dependency declared in $f"; FAIL=1
   fi
 done
@@ -150,7 +165,21 @@ GF5_DECLARANTS=$(grep -rlE "$GF5_MOTIF_DECLARATIF" \
     "$SRC" --include='*.css' --include='*.html' \
     "${EXCLURE_DEPS[@]}" 2>/dev/null || true)
 GF5_FETCH=$(printf '%s\n%s\n' "$GF5_APPELANTS" "$GF5_DECLARANTS" | grep -v '^$' | sort -u || true)
-GF5_MANIFESTE=$(find . -maxdepth 2 \( -iname .git -o -iname node_modules -o -iname .venv \) -prune -o -type f -iname 'SOURCES.md' -print 2>/dev/null | head -1 || true)
+# `find .` cherche depuis le CWD (le vrai dépôt, pas $SRC -- un hook git y est
+# toujours lancé, et $SRC peut légitimement être un sous-dossier de code,
+# jamais la racine elle-même). Trouvé le 2026-10-02 sur aiame-workspace : ce
+# dépôt contient PHYSIQUEMENT ses dépôts frères à côté de lui (ignorés par
+# git, rule 3, mais bien réels sur le disque) -- chacun avec son PROPRE
+# SOURCES.md au même niveau que le sien. `head -1` choisissait alors un
+# manifeste ARBITRAIRE selon l'ordre de lecture du disque (non garanti, non
+# stable) -- a bloqué tout push sur aiame-workspace (PR#180 ajoutait une
+# citation data.senat.fr correctement déclarée dans SON PROPRE SOURCES.md,
+# jamais vu par le contrôle). Le critère correct n'est pas la profondeur mais
+# la FRONTIÈRE de dépôt : un sous-dossier qui a son propre `.git` est un AUTRE
+# dépôt, son SOURCES.md ne peut jamais compter comme déclaration de CE dépôt
+# -- qu'il soit un frère physique (aiame-workspace) ou un worktree/submodule
+# annexe (aucun dans cette flotte, rule 3, mais la même logique s'applique).
+GF5_MANIFESTE=$(find . -maxdepth 2 \( -iname .git -o -iname node_modules -o -iname .venv \) -prune -o \( -mindepth 1 -type d -exec test -e '{}/.git' \; \) -prune -o -type f -iname 'SOURCES.md' -print 2>/dev/null | head -1 || true)
 GF5_OK=1
 for f in $GF5_FETCH; do
   GF5_DOMAINES=$(grep -ohE 'https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}' "$f" 2>/dev/null \
