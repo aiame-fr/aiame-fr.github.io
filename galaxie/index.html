@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Galaxie AIAME</title>
-<meta name="description" content="Les 53 dépôts de l'organisation aiame-fr en une spirale : missions, preuves, services en ligne. Généré depuis l'inventaire, jamais écrit à la main.">
-<!-- GÉNÉRÉ par tools/galaxie/galaxie.py le 2026-10-19 (essence datée du 2026-10-12) — ne pas éditer à la main.
+<meta name="description" content="Les 54 dépôts de l'organisation aiame-fr en une spirale : missions, preuves, services en ligne. Généré depuis l'inventaire, jamais écrit à la main.">
+<!-- GÉNÉRÉ par tools/galaxie/galaxie.py le 2026-10-23 (essence datée du 2026-10-12) — ne pas éditer à la main.
      Sources : repos.json (la liste), tools/cartographie-flotte/classification.json (le jugement),
      tools/galaxie/essence.json (l'essence publiable), tools/galaxie/sondes.json (la dernière sonde).
      Spirale : composant tools/galaxie/atlas/aiame-atlas.js, embarqué tel quel. Zéro script tiers, zéro police web, zéro traqueur. -->
@@ -16,7 +16,7 @@
     --capucine:#D14E0F; --acapulco:#007E91; --acapulco-soft:#DDF0F3;
     --prouve:#3E7C4F; --prouve-soft:#DDEBDF; --declare:#9A6F1E; --declare-soft:#FBEDD1; --absent:#7A746A; --absent-soft:#ECE9E2;
     --m-doctrine:#008EA3; --m-corpus:#5C6B73; --m-socle:#2F4A7A; --m-e3-erp:#7E8A1C;
-    --m-e3-vertical:#B0642E; --m-e2-face:#6E5AA0; --m-perso:#B04A7A; --m-infra:#6F6A60;
+    --m-e3-vertical:#B0642E; --m-e2-face:#6E5AA0; --m-perso:#B04A7A; --m-infra:#6F6A60; --m-equilibre-calme:#C0392B;
     --shadow:0 10px 30px rgba(38,36,31,.10); --focus:#007E91;
     /* le ciel est nuit dans les deux thèmes : un seul monde, choisi */
     --nuit:#0E1320; --nuit-2:#161D2E; --nuit-encre:#E8ECF4; --nuit-doux:#8E98AE; --nuit-trait:rgba(232,236,244,.16);
@@ -28,7 +28,7 @@
       --capucine:#F0703A; --acapulco:#3FB4C6; --acapulco-soft:#12333A;
       --prouve:#7FC08F; --prouve-soft:#1F3324; --declare:#E2B45A; --declare-soft:#3A2E14; --absent:#A39D91; --absent-soft:#2A2722;
       --m-doctrine:#3FB4C6; --m-corpus:#9FB0BA; --m-socle:#7FA0D8; --m-e3-erp:#C4CC55;
-      --m-e3-vertical:#E09A5E; --m-e2-face:#B39BE0; --m-perso:#E58AB2; --m-infra:#B0A99C;
+      --m-e3-vertical:#E09A5E; --m-e2-face:#B39BE0; --m-perso:#E58AB2; --m-infra:#B0A99C; --m-equilibre-calme:#E8685A;
       --shadow:0 10px 30px rgba(0,0,0,.4); --focus:#3FB4C6;
     }
   }
@@ -38,7 +38,7 @@
     --capucine:#F0703A; --acapulco:#3FB4C6; --acapulco-soft:#12333A;
     --prouve:#7FC08F; --prouve-soft:#1F3324; --declare:#E2B45A; --declare-soft:#3A2E14; --absent:#A39D91; --absent-soft:#2A2722;
     --m-doctrine:#3FB4C6; --m-corpus:#9FB0BA; --m-socle:#7FA0D8; --m-e3-erp:#C4CC55;
-    --m-e3-vertical:#E09A5E; --m-e2-face:#B39BE0; --m-perso:#E58AB2; --m-infra:#B0A99C;
+    --m-e3-vertical:#E09A5E; --m-e2-face:#B39BE0; --m-perso:#E58AB2; --m-infra:#B0A99C; --m-equilibre-calme:#E8685A;
     --shadow:0 10px 30px rgba(0,0,0,.4); --focus:#3FB4C6;
   }
   *{box-sizing:border-box; margin:0}
@@ -72,7 +72,8 @@
   .lang button[aria-pressed="true"]{background:var(--carbone); color:var(--coton)}
 
   /* hero */
-  .hero{padding:1rem 0 2.2rem; border-top:0; display:grid; gap:1rem}
+  /* minmax(0,1fr), jamais 1fr/auto : une rangée de boutons de bras qui défile sur le côté (nowrap) imposait sa largeur min-content à la colonne — 409 px de débord à 400 px (mesuré 2026-10-20) */
+  .hero{padding:1rem 0 2.2rem; border-top:0; display:grid; grid-template-columns:minmax(0,1fr); gap:1rem}
   h1{font-size:clamp(1.8rem,4.6vw,3rem); font-weight:850; line-height:1.06; max-width:44rem}
   .lead{font-size:1.08rem; max-width:44rem; color:var(--carbone)}
   .chiffres{display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; font-size:.95rem; color:var(--argile)}
@@ -81,11 +82,11 @@
   .chiffres a{color:inherit; text-decoration:none; border-bottom:1px dashed var(--line)}
 
   .scene{display:grid; grid-template-columns:minmax(0,1fr) 22rem; gap:1rem; align-items:start}
-  @media (max-width:940px){ .scene{grid-template-columns:1fr} }
+  @media (max-width:940px){ .scene{grid-template-columns:minmax(0,1fr)} }
   .ciel{position:relative; border-radius:22px; padding:.7rem .7rem .5rem; color:var(--nuit-encre); box-shadow:var(--shadow);
     background:radial-gradient(120% 90% at 50% 45%, var(--nuit-2) 0%, var(--nuit) 70%);
     --m-doctrine:#3FB4C6; --m-corpus:#9FB0BA; --m-socle:#8FB0EC; --m-e3-erp:#C9D25A;
-    --m-e3-vertical:#E7A36A; --m-e2-face:#BDA6F0; --m-perso:#F0A3C4; --m-infra:#B8B2A6;
+    --m-e3-vertical:#E7A36A; --m-e2-face:#BDA6F0; --m-perso:#F0A3C4; --m-infra:#B8B2A6; --m-equilibre-calme:#F0786A;
     --atlas-fond:var(--nuit); --atlas-encre:var(--nuit-encre); --atlas-trait:var(--nuit-trait); --atlas-accent:#3FB4C6;
     --atlas-prouve:#7FC08F; --atlas-verifie:#F0703A; --atlas-bulle-fond:#F7F4EE; --atlas-bulle-encre:#26241F}
   .lentilles{display:flex; flex-wrap:wrap; gap:.35rem; padding:.2rem .2rem .4rem}
@@ -147,7 +148,7 @@
   .mission-dot[data-mission="doctrine"]{background:var(--m-doctrine)} .mission-dot[data-mission="corpus"]{background:var(--m-corpus)}
   .mission-dot[data-mission="socle"]{background:var(--m-socle)} .mission-dot[data-mission="e3-erp"]{background:var(--m-e3-erp)}
   .mission-dot[data-mission="e3-vertical"]{background:var(--m-e3-vertical)} .mission-dot[data-mission="e2-face"]{background:var(--m-e2-face)} .mission-dot[data-mission="perso"]{background:var(--m-perso)}
-  .mission-dot[data-mission="infra"]{background:var(--m-infra)}
+  .mission-dot[data-mission="infra"]{background:var(--m-infra)} .mission-dot[data-mission="equilibre-calme"]{background:var(--m-equilibre-calme)}
 
   /* en ligne */
   .vitrines{display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); gap:.8rem}
@@ -161,11 +162,11 @@
 
   /* mécanismes */
   .grille{display:grid; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:.9rem}
-  .motif{background:var(--papier); border:1px solid var(--line); border-radius:16px; padding:.8rem; display:grid; gap:.5rem; align-content:start}
+  .motif{background:var(--papier); border:1px solid var(--line); border-radius:16px; padding:.8rem; display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
   .motif h3{font-size:1rem; font-weight:800; padding:0 .2rem}
   .motif p{font-size:.88rem; padding:0 .2rem}
   .motif .mini{border-radius:12px; background:var(--nuit); color:var(--nuit-encre); padding:.2rem;
-    --m-doctrine:#3FB4C6; --m-corpus:#9FB0BA; --m-socle:#8FB0EC; --m-e3-erp:#C9D25A; --m-e3-vertical:#E7A36A; --m-e2-face:#BDA6F0; --m-perso:#F0A3C4; --m-infra:#B8B2A6;
+    --m-doctrine:#3FB4C6; --m-corpus:#9FB0BA; --m-socle:#8FB0EC; --m-e3-erp:#C9D25A; --m-e3-vertical:#E7A36A; --m-e2-face:#BDA6F0; --m-perso:#F0A3C4; --m-infra:#B8B2A6; --m-equilibre-calme:#F0786A;
     --atlas-fond:var(--nuit); --atlas-encre:var(--nuit-encre); --atlas-accent:#3FB4C6; --atlas-verifie:#F0703A}
   .motif .mini aiame-atlas{min-height:0}
   .motif details summary{cursor:pointer; font-size:.8rem; color:var(--argile); padding:0 .2rem}
@@ -214,7 +215,7 @@
   .manques li{font-size:.88rem; padding-left:3.2rem; position:relative}
   .manques li::before{content:"ABSENT"; position:absolute; left:0; top:.35em; font-size:.55rem; font-weight:800; color:var(--absent); letter-spacing:.05em}
   .manques li.muted::before{content:none}
-  .meta{display:grid; grid-template-columns:auto 1fr; gap:.35rem .8rem; font-size:.86rem; margin-top:.9rem}
+  .meta{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.35rem .8rem; font-size:.86rem; margin-top:.9rem}
   .meta dt{color:var(--argile); font-weight:700}
   .statut{font-weight:700}
   footer{padding:2rem 0 3rem; border-top:1px solid var(--line); color:var(--argile); font-size:.84rem; display:grid; gap:.4rem}
@@ -228,9 +229,9 @@
 </div>
 
 <section class="hero" aria-labelledby="titre">
-  <h1 id="titre"><span class="t" data-en="53 repositories. One doctrine. Everything checkable.">53 dépôts. Une doctrine. Tout se vérifie.</span></h1>
+  <h1 id="titre"><span class="t" data-en="54 repositories. One doctrine. Everything checkable.">54 dépôts. Une doctrine. Tout se vérifie.</span></h1>
   <p class="lead"><span class="t" data-en="Each star is a repository of the aiame-fr organisation; each arm, a mission. Click one: what is proven, what is missing, what answers online.">Chaque étoile est un dépôt de l'organisation aiame-fr ; chaque bras, une mission. Cliquez : ce qui est prouvé, ce qui manque, ce qui répond en ligne.</span></p>
-  <p class="chiffres"><span><b>53</b><span class="t" data-en="repositories">dépôts</span></span><span><a href="#en-ligne"><b>7</b><span class="t" data-en="public surfaces answering">surfaces publiques qui répondent</span></a></span><span class="prouve"><b>299</b><span class="t" data-en="proven capabilities">capacités prouvées</span></span><span><b>94</b><span class="t" data-en="written ABSENT">écrites ABSENT</span></span><span><b>0</b><span class="t" data-en="service sold">service vendu</span></span></p>
+  <p class="chiffres"><span><b>54</b><span class="t" data-en="repositories">dépôts</span></span><span><a href="#en-ligne"><b>7</b><span class="t" data-en="public surfaces answering">surfaces publiques qui répondent</span></a></span><span class="prouve"><b>303</b><span class="t" data-en="proven capabilities">capacités prouvées</span></span><span><b>94</b><span class="t" data-en="written ABSENT">écrites ABSENT</span></span><span><b>0</b><span class="t" data-en="service sold">service vendu</span></span></p>
   <div class="scene">
     <div class="ciel">
       <div class="lentilles" role="group" aria-label="Lentilles">
@@ -267,9 +268,9 @@
 </section>
 
 <section id="en-ligne" aria-labelledby="en-ligne-titre">
-  <h2 id="en-ligne-titre"><span class="t" data-en="Try it — 11 public surfaces">À essayer — 11 surfaces publiques</span></h2>
+  <h2 id="en-ligne-titre"><span class="t" data-en="Try it — 12 public surfaces">À essayer — 12 surfaces publiques</span></h2>
   <p class="sous"><span class="t" data-en="Probed on 2026-10-04 from the machine that generated this page. A green dot means “answered”, not “flawless”. Nothing here is sold.">Sondées le 2026-10-04 depuis le poste qui a généré cette page. Un point vert veut dire « a répondu », pas « sans défaut ». Rien ici n'est vendu.</span></p>
-  <div class="vitrines"><a class="vitrine" href="https://gers.dev.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-agri-gers"><span class="haut"><b>agri-gers</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">gers.dev.aiame.fr ↗</span><p><span class="t" data-en="Public-interest coordination platform for seasonal farm workers in the Gers: route people to a human, never to a matching algorithm.">Plateforme de coordination d&#x27;intérêt public pour les saisonniers agricoles du Gers : orienter vers un humain, jamais vers un algorithme de mise en relation.</span></p></a><a class="vitrine" href="https://www.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-fr.github.io"><span class="haut"><b>fr.github.io</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">www.aiame.fr ↗</span><p><span class="t" data-en="AIAME&#x27;s public showcase: the galaxy — what the repositories do, with evidence — and the rule that says what it shows and what it withholds.">La vitrine publique d&#x27;AIAME : la galaxie — ce que font les dépôts, avec preuve — et la règle qui dit ce qu&#x27;elle montre et ce qu&#x27;elle retient.</span></p></a><a class="vitrine" href="https://hand.dev.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-hand"><span class="haut"><b>hand</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">hand.dev.aiame.fr ↗</span><p><span class="t" data-en="Internal beta: a photographed handwritten page is read by a self-hosted vision model on AIAME&#x27;s own infrastructure, never presented as reliable by default.">Bêta interne : une page manuscrite photographiée est lue par un modèle de vision auto-hébergé chez AIAME, jamais présentée comme fiable par défaut.</span></p></a><a class="vitrine" href="https://miroir.dev.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-miroir"><span class="haut"><b>miroir</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">miroir.dev.aiame.fr ↗</span><p><span class="t" data-en="A free instrument that measures face and hand geometry in the browser — no interpretation, no server, no account.">Instrument gratuit qui mesure la géométrie du visage et de la main dans le navigateur, sans aucune interprétation, sans serveur, sans compte.</span></p></a><a class="vitrine" href="https://sov.dev.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-sov"><span class="haut"><b>sov</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">sov.dev.aiame.fr ↗</span><p><span class="t" data-en="France Sov (Aiame Sov): a sovereign ERP-augmentation platform for small-business owners, demonstrable online, with optional, traceable AI.">France Sov (Aiame Sov) : plateforme souveraine d&#x27;augmentation d&#x27;ERP pour dirigeants de TPE/PME, démontrable en ligne, IA optionnelle et tracée.</span></p></a><a class="vitrine" href="https://auth.services.aiame.fr/v1/auth/public-key" rel="noopener" target="_blank" data-repo="aiame-auth"><span class="haut"><b>auth</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · api</span></span><span class="hote">auth.services.aiame.fr/v1/auth/public-key ↗</span><p><span class="t" data-en="Shared identity service for every AIAME product: short Ed25519-signed tokens each product verifies locally, sessions revocable server-side.">Identité commune des produits AIAME : jetons courts signés Ed25519, vérifiés localement par chaque produit, sessions révocables côté serveur.</span></p></a><a class="vitrine" href="https://price.dev.aiame.fr/api/v1/health" rel="noopener" target="_blank" data-repo="aiame-price"><span class="haut"><b>price</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · api</span></span><span class="hote">price.dev.aiame.fr/api/v1/health ↗</span><p><span class="t" data-en="An agent that watches a supplier&#x27;s public commercial prices, domain by domain, and publishes price changes through an open, embeddable API.">Un agent qui surveille des prix commerciaux publics d&#x27;un fournisseur, domaine par domaine, et publie les changements via une API ouverte, embarquable.</span></p></a><a class="vitrine muet" href="https://angel.services.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-angel"><span class="haut"><b>angel</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">angel.services.aiame.fr ↗</span><p><span class="t" data-en="Rounds and shift planner for home-care nurses: a deterministic visit order, an offline mode, and its own limits printed on screen.">Assistant de tournée et de planning pour infirmières à domicile : ordre de visites déterministe, un mode hors-ligne, et ses propres limites affichées à l&#x27;écran.</span></p></a><a class="vitrine muet" href="https://apod.services.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-apod"><span class="haut"><b>apod</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">apod.services.aiame.fr ↗</span><p><span class="t" data-en="One astronomy image a day, the same for every visitor, no account, no tracker.">Une image d&#x27;astronomie par jour, la même pour chaque visiteur, sans compte ni traqueur.</span></p></a><a class="vitrine muet" href="https://fin.services.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-fin"><span class="haut"><b>fin</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">fin.services.aiame.fr ↗</span><p><span class="t" data-en="AIAME&#x27;s shared checkout service: multi-provider payment, order tracking; the official e-invoice is still being built, never faked.">Le point de caisse transversal d&#x27;AIAME : encaissement multi-moyens, suivi des commandes ; la facture officielle reste à construire, jamais simulée.</span></p></a><a class="vitrine muet" href="https://svcmgr.services.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-services"><span class="haut"><b>services</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">svcmgr.services.aiame.fr ↗</span><p><span class="t" data-en="SVCMGR is AIAME&#x27;s internal console for activating services and licence tiers, with status measured live, never just declared.">SVCMGR est la console interne d&#x27;AIAME qui active services et licences, avec un statut mesuré en direct, jamais déclaré.</span></p></a></div>
+  <div class="vitrines"><a class="vitrine" href="https://gers.dev.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-agri-gers"><span class="haut"><b>agri-gers</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">gers.dev.aiame.fr ↗</span><p><span class="t" data-en="Public-interest coordination platform for seasonal farm workers in the Gers: route people to a human, never to a matching algorithm.">Plateforme de coordination d&#x27;intérêt public pour les saisonniers agricoles du Gers : orienter vers un humain, jamais vers un algorithme de mise en relation.</span></p></a><a class="vitrine" href="https://www.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-fr.github.io"><span class="haut"><b>fr.github.io</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">www.aiame.fr ↗</span><p><span class="t" data-en="AIAME&#x27;s public showcase: the galaxy — what the repositories do, with evidence — and the rule that says what it shows and what it withholds.">La vitrine publique d&#x27;AIAME : la galaxie — ce que font les dépôts, avec preuve — et la règle qui dit ce qu&#x27;elle montre et ce qu&#x27;elle retient.</span></p></a><a class="vitrine" href="https://hand.dev.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-hand"><span class="haut"><b>hand</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">hand.dev.aiame.fr ↗</span><p><span class="t" data-en="Internal beta: a photographed handwritten page is read by a self-hosted vision model on AIAME&#x27;s own infrastructure, never presented as reliable by default.">Bêta interne : une page manuscrite photographiée est lue par un modèle de vision auto-hébergé chez AIAME, jamais présentée comme fiable par défaut.</span></p></a><a class="vitrine" href="https://miroir.dev.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-miroir"><span class="haut"><b>miroir</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">miroir.dev.aiame.fr ↗</span><p><span class="t" data-en="A free instrument that measures face and hand geometry in the browser — no interpretation, no server, no account.">Instrument gratuit qui mesure la géométrie du visage et de la main dans le navigateur, sans aucune interprétation, sans serveur, sans compte.</span></p></a><a class="vitrine" href="https://sov.dev.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-sov"><span class="haut"><b>sov</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · page</span></span><span class="hote">sov.dev.aiame.fr ↗</span><p><span class="t" data-en="France Sov (Aiame Sov): a sovereign ERP-augmentation platform for small-business owners, demonstrable online, with optional, traceable AI.">France Sov (Aiame Sov) : plateforme souveraine d&#x27;augmentation d&#x27;ERP pour dirigeants de TPE/PME, démontrable en ligne, IA optionnelle et tracée.</span></p></a><a class="vitrine" href="https://auth.services.aiame.fr/v1/auth/public-key" rel="noopener" target="_blank" data-repo="aiame-auth"><span class="haut"><b>auth</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · api</span></span><span class="hote">auth.services.aiame.fr/v1/auth/public-key ↗</span><p><span class="t" data-en="Shared identity service for every AIAME product: short Ed25519-signed tokens each product verifies locally, sessions revocable server-side.">Identité commune des produits AIAME : jetons courts signés Ed25519, vérifiés localement par chaque produit, sessions révocables côté serveur.</span></p></a><a class="vitrine" href="https://price.dev.aiame.fr/api/v1/health" rel="noopener" target="_blank" data-repo="aiame-price"><span class="haut"><b>price</b><span class="sonde ok"><span class="t" data-en="answered 200">a répondu 200</span> · api</span></span><span class="hote">price.dev.aiame.fr/api/v1/health ↗</span><p><span class="t" data-en="An agent that watches a supplier&#x27;s public commercial prices, domain by domain, and publishes price changes through an open, embeddable API.">Un agent qui surveille des prix commerciaux publics d&#x27;un fournisseur, domaine par domaine, et publie les changements via une API ouverte, embarquable.</span></p></a><a class="vitrine muet" href="https://angel.services.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-angel"><span class="haut"><b>angel</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">angel.services.aiame.fr ↗</span><p><span class="t" data-en="Rounds and shift planner for home-care nurses: a deterministic visit order, an offline mode, and its own limits printed on screen.">Assistant de tournée et de planning pour infirmières à domicile : ordre de visites déterministe, un mode hors-ligne, et ses propres limites affichées à l&#x27;écran.</span></p></a><a class="vitrine muet" href="https://apod.services.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-apod"><span class="haut"><b>apod</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">apod.services.aiame.fr ↗</span><p><span class="t" data-en="One astronomy image a day, the same for every visitor, no account, no tracker.">Une image d&#x27;astronomie par jour, la même pour chaque visiteur, sans compte ni traqueur.</span></p></a><a class="vitrine muet" href="https://fin.services.aiame.fr" rel="noopener" target="_blank" data-repo="aiame-fin"><span class="haut"><b>fin</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">fin.services.aiame.fr ↗</span><p><span class="t" data-en="AIAME&#x27;s shared checkout service: multi-provider payment, order tracking; the official e-invoice is still being built, never faked.">Le point de caisse transversal d&#x27;AIAME : encaissement multi-moyens, suivi des commandes ; la facture officielle reste à construire, jamais simulée.</span></p></a><a class="vitrine muet" href="https://svcmgr.services.aiame.fr/" rel="noopener" target="_blank" data-repo="aiame-services"><span class="haut"><b>services</b><span class="sonde"><span class="t" data-en="deliberately paused (503)">en pause volontaire (503)</span> · page</span></span><span class="hote">svcmgr.services.aiame.fr ↗</span><p><span class="t" data-en="SVCMGR is AIAME&#x27;s internal console for activating services and licence tiers, with status measured live, never just declared.">SVCMGR est la console interne d&#x27;AIAME qui active services et licences, avec un statut mesuré en direct, jamais déclaré.</span></p></a><a class="vitrine muet" href="https://focus.dev.aiame.fr/couleurs/" rel="noopener" target="_blank" data-repo="aiame-focus-couleurs"><span class="haut"><b>focus-couleurs</b><span class="sonde"><span class="t" data-en="not probed">non sondé</span></span></span><span class="hote">focus.dev.aiame.fr/couleurs ↗</span><p><span class="t" data-en="The Focus series dossier on the Republic, its flag, its texts and its landmarks, read from the source: a static citizen page, no API, online at focus.dev.aiame.fr/couleurs/. 21 dated landmarks, the flag, the motto, the disagreements between sources, the eleven Constitutions from 1791 to 1958 (sentences quoted word for word, checked as exact substrings), an &#x27;Etymology and definitions&#x27; section collapsed by default, and a banner saying what was asked for and done. Descriptive: it judges no one. A draft published while under construction; review by a person: in progress.">Le dossier de la série Focus sur la République, son drapeau, ses textes et ses repères, lus à la source : une page citoyenne statique, sans API, en ligne sur focus.dev.aiame.fr/couleurs/. 21 repères datés, le drapeau, la devise, les désaccords entre sources, les onze Constitutions de 1791 à 1958 (phrases citées mot pour mot, vérifiées comme sous-chaînes exactes), une section « Étymologie et définitions » repliée par défaut, et un bandeau qui dit ce qui a été demandé et fait. Descriptive : elle ne juge personne. Brouillon publié en cours de construction ; relecture par une personne : en cours.</span></p></a></div>
 </section>
 
 <section id="mecanismes" aria-labelledby="mecanismes-titre">
@@ -292,7 +293,7 @@
 <section id="plus" aria-labelledby="plus-titre">
   <h2 id="plus-titre"><span class="t" data-en="Going further">Pour aller plus loin</span></h2>
   <details id="fiches-bloc">
-    <summary><span class="t" data-en="All 53 sheets, in text, with every proof">Les 53 fiches, en texte, avec chaque preuve</span></summary>
+    <summary><span class="t" data-en="All 54 sheets, in text, with every proof">Les 54 fiches, en texte, avec chaque preuve</span></summary>
     <div>
       <div class="filtre-barre" role="group" aria-label="Filtrer les fiches" style="margin-top:.2rem">
         <input type="search" id="fiches-q" aria-label="Filtrer les fiches" placeholder="Filtrer : dépôt, capacité, mission…" data-placeholder-en="Filter: repository, capability, mission…">
@@ -1259,6 +1260,30 @@
     <dt><span class="t" data-en="Stack">Pile</span></dt><dd>Python 3.12 : FastAPI (API optionnelle), bibliothèque standard seule pour le snapshot et la collecte, HTML + CSS + modules ES sans framework ni build, d3 7.9.0 vendoré, Service worker + Cache API (coquille et données datées), manifeste PWA, pytest (14) et node --test (13) au pre-push ; Chromium + puppeteer-core hors dépôt, nginx derrière Traefik, Docker Compose (rôle aiame-infra carburant-web)</dd>
   </dl>
 </article>
+<article class="fiche" id="aiame-focus-couleurs" data-repo="aiame-focus-couleurs" data-mission="e3-vertical" data-statut="spike">
+  <header>
+    <p class="eyebrow"><span class="mission-dot" data-mission="e3-vertical"></span> <code>aiame-focus-couleurs</code> · <span class="t" data-en="dossiers citoyens en chiffres sourcés (série « Focus ») — la République, son drapeau, ses textes et ses repères">dossiers citoyens en chiffres sourcés (série « Focus ») — la République, son drapeau, ses textes et ses repères</span> · <span class="statut">spike</span></p>
+    <h3>Couleurs</h3>
+    <p class="essence"><span class="t" data-en="The Focus series dossier on the Republic, its flag, its texts and its landmarks, read from the source: a static citizen page, no API, online at focus.dev.aiame.fr/couleurs/. 21 dated landmarks, the flag, the motto, the disagreements between sources, the eleven Constitutions from 1791 to 1958 (sentences quoted word for word, checked as exact substrings), an &#x27;Etymology and definitions&#x27; section collapsed by default, and a banner saying what was asked for and done. Descriptive: it judges no one. A draft published while under construction; review by a person: in progress.">Le dossier de la série Focus sur la République, son drapeau, ses textes et ses repères, lus à la source : une page citoyenne statique, sans API, en ligne sur focus.dev.aiame.fr/couleurs/. 21 repères datés, le drapeau, la devise, les désaccords entre sources, les onze Constitutions de 1791 à 1958 (phrases citées mot pour mot, vérifiées comme sous-chaînes exactes), une section « Étymologie et définitions » repliée par défaut, et un bandeau qui dit ce qui a été demandé et fait. Descriptive : elle ne juge personne. Brouillon publié en cours de construction ; relecture par une personne : en cours.</span></p>
+  </header>
+  <p class="recit"><span class="t" data-en="The repository was created on 2026-10-20 to carry a dossier, then named &#x27;Patrie&#x27; and renamed &#x27;Couleurs&#x27; on 2026-10-22, in the France branch of the Focus series, after the internal workspace study on the republics and the flag and its etymology research. The first dossier was merged on 2026-10-20; since then a shared timeline lane &#x27;République et drapeau&#x27;, the eleven Constitutions and a banner of the work done have followed (15 merge requests as of 2026-10-23). The page is followed by the Focus showcase&#x27;s synchronisation service, which tracks the main branch.">Le dépôt a été créé le 2026-10-20 pour porter un dossier, alors nommé « Patrie » et rebaptisé « Couleurs » le 2026-10-22, dans la branche France de la série Focus, après l&#x27;étude interne du workspace sur les républiques et le drapeau et sa recherche d&#x27;étymologie. Le premier dossier a été fusionné le 2026-10-20 ; depuis, une piste de frise commune « République et drapeau », les onze Constitutions et un bandeau des travaux ont suivi (15 demandes de fusion au 2026-10-23). La page est suivie par le service de synchronisation de la vitrine Focus, qui suit la branche main.</span></p>
+  
+  <h4><span class="t" data-en="Capabilities — proven, declared, absent">Capacités — prouvé, déclaré, absent</span></h4>
+  <ul class="caps"><li class="cap cap-prouvé"><span class="chip">prouvé</span> <b class="t" data-en="Private repository created with the fleet settings (merged branches deleted, Actions disabled, vulnerability alerts)">Dépôt privé créé avec les réglages de la flotte (branches fusionnées supprimées, Actions désactivées, alertes de vulnérabilité)</b> <span class="preuve">gh api repos/aiame-fr/aiame-focus-patrie (nom d&#x27;alors) le 2026-10-20 : private true, delete_branch_on_merge true ; actions/permissions enabled false ; vulnerability-alerts 204.</span></li><li class="cap cap-prouvé"><span class="chip">prouvé</span> <b class="t" data-en="Citizen page &#x27;Couleurs&#x27; (flag, landmarks, motto, Constitutions, collapsed etymology)">Page citoyenne « Couleurs » (drapeau, repères, devise, Constitutions, étymologie repliée)</b> <span class="preuve">curl https://focus.dev.aiame.fr/couleurs/ le 2026-10-23 : HTTP 200, x-robots-tag: noindex, nofollow ; data.json : 21 repères, 3 repères de drapeau, une section « constitutions » (11 textes, relevé et longueur), 35 sources, bandeau de 14 travaux, relecture « en cours ».</span></li><li class="cap cap-prouvé"><span class="chip">prouvé</span> <b class="t" data-en="Deployment on focus.dev.aiame.fr">Déploiement sur focus.dev.aiame.fr</b> <span class="preuve">Mesuré le 2026-10-23 : le contenu de la fusion aiame-focus-couleurs#15 (14e ligne du bandeau) est servi après une synchronisation forcée par le propriétaire (make force-focus-sync, auditée) ; la synchronisation normale suit main toutes les 30 minutes, 06 h–22 h (Paris).</span></li><li class="cap cap-prouvé"><span class="chip">prouvé</span> <b class="t" data-en="Constitution quotations verified word for word (34 sentences, each quotation asserted as an exact substring of the source text)">Citations de Constitutions vérifiées mot pour mot (34 phrases, chaque citation affirmée comme sous-chaîne exacte du texte source)</b> <span class="preuve">backend/tests/test_snapshot.py (11 tests) et frontend/tests/render.test.js (31 tests) verts le 2026-10-22/23 ; frontend/tests/mutations.check.sh (47 mutations) : chaque garde vue échouer.</span></li></ul>
+  <h4><span class="t" data-en="What remains open, counted">Ce qui reste ouvert, compté</span></h4>
+  <ul class="manques"><li><span class="t" data-en="5 open item(s), counted and not itemised until fixed">5 élément(s) ouvert(s), comptés et non détaillés tant qu’ils ne sont pas corrigés</span></li></ul>
+  <dl class="meta">
+    <dt><span class="t" data-en="Depends on">Dépend de</span></dt><dd><ul class="liens"><li class="muted">—</li></ul></dd>
+    <dt><span class="t" data-en="Consumed by">Consommé par</span></dt><dd><ul class="liens"><li class="muted">—</li></ul></dd>
+    <dt><span class="t" data-en="Public surface">Surface publique</span></dt><dd><a href="https://focus.dev.aiame.fr/couleurs/" rel="noopener">https://focus.dev.aiame.fr/couleurs/</a> <span class="preuve"></span></dd>
+    <dt><span class="t" data-en="Language model">Modèle de langage</span></dt><dd>oui : aucun modèle de langage à l&#x27;exécution, la page est statique. À dire : le dossier est construit avec l&#x27;aide d&#x27;une intelligence artificielle (Claude, d&#x27;Anthropic), à la demande d&#x27;AIAME, et le bandeau de la page le dit.</dd>
+    <dt><span class="t" data-en="Sovereignty">Souveraineté</span></dt><dd><span class="t" data-en="Static page served by the Focus showcase; no personal data, no network call at run time, no tracker.">Page statique servie par la vitrine Focus ; aucune donnée personnelle, aucun appel réseau à l&#x27;exécution, pas de pisteur.</span></dd>
+    <dt><span class="t" data-en="Doctrine embodied">Doctrine incarnée</span></dt><dd><ul class="doctrine"><li><code>GF-1</code></li><li><code>GF-2</code></li><li><code>GF-3</code></li><li><code>GF-4</code></li><li><code>GF-5</code></li></ul></dd>
+    <dt><span class="t" data-en="Tests">Tests</span></dt><dd><span class="num">3</span> <span class="t" data-en="files">fichiers</span> · <span class="num">42</span> <span class="t" data-en="functions">fonctions</span> <span class="preuve"></span></dd>
+    <dt><span class="t" data-en="Dates">Dates</span></dt><dd><span class="num">2026-10-20</span> · 2026-10-23 : dossier en ligne sur focus.dev.aiame.fr/couleurs/, 15 demandes de fusion, bandeau de 14 travaux.</dd>
+    <dt><span class="t" data-en="Stack">Pile</span></dt><dd>Python (construction du instantané, gardes), JavaScript sans dépendance (rendu), page statique, aucun appel réseau à l&#x27;exécution</dd>
+  </dl>
+</article>
 <article class="fiche" id="aiame-focus-lycees" data-repo="aiame-focus-lycees" data-mission="e3-vertical" data-statut="spike">
   <header>
     <p class="eyebrow"><span class="mission-dot" data-mission="e3-vertical"></span> <code>aiame-focus-lycees</code> · <span class="t" data-en="dossiers citoyens en chiffres sourcés (série « Focus ») — mouvement lycéen 2026">dossiers citoyens en chiffres sourcés (série « Focus ») — mouvement lycéen 2026</span> · <span class="statut">spike</span></p>
@@ -1591,7 +1616,7 @@
           <li><span class="t" data-en="Before being written, the text is checked against the six sentences the communication charter forbids, medical and interpretive vocabulary, any address and any third-party resource. A violation means no page.">Avant d'être écrit, le texte est vérifié contre les six phrases que la charte de communication interdit, le vocabulaire médical et interprétatif, toute adresse et toute ressource tierce. Une violation : pas de page.</span></li>
           <li><span class="t" data-en="Nothing is sold today: services are sandbox or not offered.">Rien n'est vendu aujourd'hui : les services sont en bac à sable ou non offerts.</span></li>
         </ul>
-        <ul class="missions" style="margin-top:.8rem"><li><span class="mission-dot" data-mission="doctrine"></span> <b>doctrine</b> <span class="num">8</span> — <span class="t" data-en="Ce qu&#x27;AIAME EST et ce qui le garde : doctrine canonique, décisions, mémoire, provenance — puis le triangle doctrine → red → guard qui vérifie que les produits tiennent la doctrine et que le vérificateur tient, et la vitrine qui la montre. Tout le reste en est extrait.">Ce qu&#x27;AIAME EST et ce qui le garde : doctrine canonique, décisions, mémoire, provenance — puis le triangle doctrine → red → guard qui vérifie que les produits tiennent la doctrine et que le vérificateur tient, et la vitrine qui la montre. Tout le reste en est extrait.</span></li><li><span class="mission-dot" data-mission="corpus"></span> <b>corpus</b> <span class="num">5</span> — <span class="t" data-en="Les dépôts de documentation : textes, décisions, spécifications, mémoire — ni API, ni web. Ils se lisent ; leurs scripts (garde-fous, contrôles) servent le texte, ils ne forment pas un service.">Les dépôts de documentation : textes, décisions, spécifications, mémoire — ni API, ni web. Ils se lisent ; leurs scripts (garde-fous, contrôles) servent le texte, ils ne forment pas un service.</span></li><li><span class="mission-dot" data-mission="socle"></span> <b>socle</b> <span class="num">13</span> — <span class="t" data-en="Le cœur partagé : services et bibliothèques transversaux consommés par les produits (auth, stockage, RAG, planification, voix, conformité) — vendorés avec somme de contrôle ou servis réseau privé, jamais un import live.">Le cœur partagé : services et bibliothèques transversaux consommés par les produits (auth, stockage, RAG, planification, voix, conformité) — vendorés avec somme de contrôle ou servis réseau privé, jamais un import live.</span></li><li><span class="mission-dot" data-mission="e3-erp"></span> <b>e3-erp</b> <span class="num">8</span> — <span class="t" data-en="Organe de revenu (FORK 2026-07-28) : augmentation souveraine d&#x27;ERP pour TPE/PME — la plateforme et ses cartes.">Organe de revenu (FORK 2026-07-28) : augmentation souveraine d&#x27;ERP pour TPE/PME — la plateforme et ses cartes.</span></li><li><span class="mission-dot" data-mission="e3-vertical"></span> <b>e3-vertical</b> <span class="num">12</span> — <span class="t" data-en="Produits E3 à domaine métier propre, construits sur le socle — avec ou sans surface publique : une surface publique est une étiquette (web:true), pas une branche.">Produits E3 à domaine métier propre, construits sur le socle — avec ou sans surface publique : une surface publique est une étiquette (web:true), pas une branche.</span></li><li><span class="mission-dot" data-mission="e2-face"></span> <b>e2-face</b> <span class="num">4</span> — <span class="t" data-en="Recherche protégée (FORK 2026-07-28) — la science du visage et de la main : mathématiques d&#x27;asymétrie, référent perceptif, contribution de recherche — et ses instruments publics (aiame-apod). Muette et invendue.">Recherche protégée (FORK 2026-07-28) — la science du visage et de la main : mathématiques d&#x27;asymétrie, référent perceptif, contribution de recherche — et ses instruments publics (aiame-apod). Muette et invendue.</span></li><li><span class="mission-dot" data-mission="perso"></span> <b>perso</b> <span class="num">2</span> — <span class="t" data-en="Augmentation personnelle (appelée B2H dans DECISION-2026-09-28, appellation NON confirmée par le propriétaire) — instruments et produits qui servent UNE personne : traitement local, attachables, gratuits ou B2C. Tarification non tranchée. Regroupement par fonction, pas par doctrine.">Augmentation personnelle (appelée B2H dans DECISION-2026-09-28, appellation NON confirmée par le propriétaire) — instruments et produits qui servent UNE personne : traitement local, attachables, gratuits ou B2C. Tarification non tranchée. Regroupement par fonction, pas par doctrine.</span></li><li><span class="mission-dot" data-mission="infra"></span> <b>infra</b> <span class="num">1</span> — <span class="t" data-en="Ce qui fait tourner la flotte : hébergement, DNS, déploiement, outillage d&#x27;espace de travail.">Ce qui fait tourner la flotte : hébergement, DNS, déploiement, outillage d&#x27;espace de travail.</span></li></ul>
+        <ul class="missions" style="margin-top:.8rem"><li><span class="mission-dot" data-mission="doctrine"></span> <b>doctrine</b> <span class="num">8</span> — <span class="t" data-en="Ce qu&#x27;AIAME EST et ce qui le garde : doctrine canonique, décisions, mémoire, provenance — puis le triangle doctrine → red → guard qui vérifie que les produits tiennent la doctrine et que le vérificateur tient, et la vitrine qui la montre. Tout le reste en est extrait.">Ce qu&#x27;AIAME EST et ce qui le garde : doctrine canonique, décisions, mémoire, provenance — puis le triangle doctrine → red → guard qui vérifie que les produits tiennent la doctrine et que le vérificateur tient, et la vitrine qui la montre. Tout le reste en est extrait.</span></li><li><span class="mission-dot" data-mission="corpus"></span> <b>corpus</b> <span class="num">5</span> — <span class="t" data-en="Les dépôts de documentation : textes, décisions, spécifications, mémoire — ni API, ni web. Ils se lisent ; leurs scripts (garde-fous, contrôles) servent le texte, ils ne forment pas un service.">Les dépôts de documentation : textes, décisions, spécifications, mémoire — ni API, ni web. Ils se lisent ; leurs scripts (garde-fous, contrôles) servent le texte, ils ne forment pas un service.</span></li><li><span class="mission-dot" data-mission="equilibre-calme"></span> <b>equilibre-calme</b> <span class="num">0</span> — <span class="t" data-en="Branche à venir (teinte rouge) : deux instruments déjà dans le workspace, Équilibre (la dette et le solde qui la stabilise, sans chiffre inventé) et Calme (le 17 octobre côte à côte : demandé, annoncé, mesuré), pas encore des dépôts. Leurs étoiles sont creuses : à venir, jamais présentées comme livrées.">Branche à venir (teinte rouge) : deux instruments déjà dans le workspace, Équilibre (la dette et le solde qui la stabilise, sans chiffre inventé) et Calme (le 17 octobre côte à côte : demandé, annoncé, mesuré), pas encore des dépôts. Leurs étoiles sont creuses : à venir, jamais présentées comme livrées.</span></li><li><span class="mission-dot" data-mission="socle"></span> <b>socle</b> <span class="num">13</span> — <span class="t" data-en="Le cœur partagé : services et bibliothèques transversaux consommés par les produits (auth, stockage, RAG, planification, voix, conformité) — vendorés avec somme de contrôle ou servis réseau privé, jamais un import live.">Le cœur partagé : services et bibliothèques transversaux consommés par les produits (auth, stockage, RAG, planification, voix, conformité) — vendorés avec somme de contrôle ou servis réseau privé, jamais un import live.</span></li><li><span class="mission-dot" data-mission="e3-erp"></span> <b>e3-erp</b> <span class="num">8</span> — <span class="t" data-en="Organe de revenu (FORK 2026-07-28) : augmentation souveraine d&#x27;ERP pour TPE/PME — la plateforme et ses cartes.">Organe de revenu (FORK 2026-07-28) : augmentation souveraine d&#x27;ERP pour TPE/PME — la plateforme et ses cartes.</span></li><li><span class="mission-dot" data-mission="e3-vertical"></span> <b>e3-vertical</b> <span class="num">13</span> — <span class="t" data-en="Produits E3 à domaine métier propre, construits sur le socle — avec ou sans surface publique : une surface publique est une étiquette (web:true), pas une branche.">Produits E3 à domaine métier propre, construits sur le socle — avec ou sans surface publique : une surface publique est une étiquette (web:true), pas une branche.</span></li><li><span class="mission-dot" data-mission="e2-face"></span> <b>e2-face</b> <span class="num">4</span> — <span class="t" data-en="Recherche protégée (FORK 2026-07-28) — la science du visage et de la main : mathématiques d&#x27;asymétrie, référent perceptif, contribution de recherche — et ses instruments publics (aiame-apod). Muette et invendue.">Recherche protégée (FORK 2026-07-28) — la science du visage et de la main : mathématiques d&#x27;asymétrie, référent perceptif, contribution de recherche — et ses instruments publics (aiame-apod). Muette et invendue.</span></li><li><span class="mission-dot" data-mission="perso"></span> <b>perso</b> <span class="num">2</span> — <span class="t" data-en="Augmentation personnelle (appelée B2H dans DECISION-2026-09-28, appellation NON confirmée par le propriétaire) — instruments et produits qui servent UNE personne : traitement local, attachables, gratuits ou B2C. Tarification non tranchée. Regroupement par fonction, pas par doctrine.">Augmentation personnelle (appelée B2H dans DECISION-2026-09-28, appellation NON confirmée par le propriétaire) — instruments et produits qui servent UNE personne : traitement local, attachables, gratuits ou B2C. Tarification non tranchée. Regroupement par fonction, pas par doctrine.</span></li><li><span class="mission-dot" data-mission="infra"></span> <b>infra</b> <span class="num">1</span> — <span class="t" data-en="Ce qui fait tourner la flotte : hébergement, DNS, déploiement, outillage d&#x27;espace de travail.">Ce qui fait tourner la flotte : hébergement, DNS, déploiement, outillage d&#x27;espace de travail.</span></li></ul>
       </div>
       <div>
         <p class="eyebrow"><span class="t" data-en="Outside this page, by decision">Hors de cette page, par décision</span></p>
@@ -1605,7 +1630,7 @@
 <footer>
   <span class="legal"><a href="/mentions-legales.html"><span class="t" data-en="Legal notice">Mentions légales</span></a> · <a href="/confidentialite.html"><span class="t" data-en="Privacy">Confidentialité</span></a> · <a href="/cgv.html"><span class="t" data-en="Terms of sale">CGV</span></a> · <a href="/transparence.html"><span class="t" data-en="Cost and revenue transparency">Transparence coût/revenu</span></a> · <a href="/divulgation/"><span class="t" data-en="Disclosure rule: what is shown, what is withheld">Règle de divulgation : ce qui est montré, ce qui est retenu</span></a> · <a href="/galaxie-ia/"><span class="t" data-en="Where AI is used, which models, with evidence">Où l'IA est utilisée, quels modèles, avec preuve</span></a></span>
   <span><span class="t" data-en="No tracker, no cookie, no third-party script, no web font.">Aucun traqueur, aucun cookie, aucun script tiers, aucune police web.</span> <a href="https://github.com/aiame-fr" rel="noopener">github.com/aiame-fr</a> · tech@aiame.fr</span>
-  <span class="num">tools/galaxie/galaxie.py · 2026-10-19 · <span class="t" data-en="spiral: aiame-atlas component">spirale : composant aiame-atlas</span></span>
+  <span class="num">tools/galaxie/galaxie.py · 2026-10-23 · <span class="t" data-en="spiral: aiame-atlas component">spirale : composant aiame-atlas</span></span>
 </footer>
 </main>
 
@@ -1724,7 +1749,8 @@
   svg{display:block; width:100%; height:auto; max-width:100%; overflow:hidden; font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   .etoiles circle{fill:currentColor; opacity:.28}
   .bras .halo{fill:none; stroke:var(--c); stroke-width:34; stroke-linecap:round; opacity:.07}
-  .bras .fil{fill:none; stroke:var(--c); stroke-width:1.1; opacity:.45; stroke-dasharray:2 7; animation:derive 90s linear infinite}
+  .bras .fil{fill:none; stroke:var(--c); stroke-width:1.1; opacity:.45; stroke-dasharray:2 7; animation:derive 90s linear infinite paused}
+  svg:hover .bras .fil{animation-play-state:running}
   @keyframes derive{to{stroke-dashoffset:-900}}
   .etiq text{font-size:calc(var(--fs,12px) * .92); font-weight:800; letter-spacing:.14em; text-transform:uppercase; fill:var(--c); cursor:pointer; paint-order:stroke; stroke:var(--_fond); stroke-width:3px; stroke-linejoin:round}
   .etiq text:hover, .etiq text:focus-visible{text-decoration:underline; outline:none}
@@ -1751,7 +1777,7 @@
   .n .lbl{font-size:var(--fs,12px); fill:currentColor; paint-order:stroke; stroke:var(--_fond); stroke-width:3px; stroke-linejoin:round; pointer-events:none}
   .n:hover .halo, .n:focus-visible .halo, .n.sel .halo{opacity:.42}
   .n:focus-visible .coeur, .n.sel .coeur{stroke:currentColor; stroke-width:2.5}
-  .n.sel .halo{animation:pouls 2.4s ease-in-out infinite}
+  .n.sel .halo{animation:pouls 2.4s ease-in-out 3}
   @keyframes pouls{50%{opacity:.14}}
   .n.dim{opacity:.14}
   .n[hidden]{display:none}
@@ -1769,15 +1795,22 @@
   @media (prefers-reduced-motion: reduce){ svg.sortie .monde{transition:none} }
   svg.cadre .etiq, svg.compact .etiq{display:none}
   .n .cible{fill:transparent; stroke:none}
-  .bras-nav{display:flex; flex-wrap:wrap; gap:.5rem; padding:.7rem .1rem .2rem; font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .bras-nav{display:flex; flex-wrap:nowrap; box-sizing:border-box; width:0; min-width:100%; gap:.15rem; padding:.7rem .1rem .2rem; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .bras-nav::-webkit-scrollbar{display:none}
+  .bras-nav.deborde{-webkit-mask-image:linear-gradient(to right, #000 calc(100% - 2.2rem), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 2.2rem), transparent)}
   .bras-nav[hidden]{display:none}
-  .bras-nav button{font:inherit; font-weight:700; min-height:44px; padding:.45rem 1rem; border-radius:999px; color:var(--c); background:transparent; border:1.5px solid var(--c); cursor:pointer}
-  .bras-nav button[aria-pressed="true"]{background:color-mix(in srgb, var(--c) 24%, transparent); border-width:2.5px; padding:calc(.45rem - 1px) calc(1rem - 1px)}
+  .bras-nav button{flex:0 0 auto; white-space:nowrap; font:inherit; font-weight:700; min-height:44px; padding:.45rem .85rem; border-radius:999px; color:var(--c); background:transparent; border:0; cursor:pointer; position:relative; overflow:hidden}
+  .bras-nav button::after{content:""; position:absolute; inset:6px 0; border:1.5px solid var(--c); border-radius:999px; pointer-events:none}   /* la PASTILLE visible est fine (32 px) ; la zone qui se touche reste de 44 px */
+  .bras-nav button[aria-pressed="true"]::after{border-width:2.5px}
+  .bras-nav button[aria-pressed="true"]::before{content:""; position:absolute; inset:6px 0; border-radius:999px; background:var(--c); opacity:.24; pointer-events:none}   /* teinte par un calque translucide, sans fonction de mélange CSS : la galerie perso exporte cette feuille en image SVG, qui exige des rgb() */
   .bras-nav button:focus-visible{outline:2px solid currentColor; outline-offset:2px}
   svg.etroit .n .lbl{display:none}
   .n.sans-lbl .lbl{display:none}
   .n.sans-lbl:hover .lbl, .n.sans-lbl:focus-visible .lbl, .n.sans-lbl.sel .lbl{display:inline}
   svg.etroit .n.grand .lbl, svg.etroit .n.nomme .lbl, svg.etroit .n.sel .lbl, svg.etroit .n:hover .lbl{display:inline}
+  /* FILTRE actif en ciel étroit : on nomme ce que le filtre GARDE (peu d'étoiles, la place est là) et on tait ce qu'il estompe */
+  svg.etroit.filtre .n .lbl{display:none}
+  svg.etroit.filtre .n:not(.dim):not(.sans-lbl) .lbl, svg.etroit.filtre .n.sel .lbl, svg.etroit.filtre .n:hover .lbl{display:inline}
   .barre{display:flex; flex-wrap:wrap; gap:.4rem .5rem; align-items:center; padding:.1rem .1rem .45rem; font:12.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   .barre[hidden]{display:none}
   .barre input[type=search]{flex:1 1 11rem; min-width:0; font:inherit; color:inherit; background:transparent; border:1px solid var(--_trait); border-radius:999px; padding:.35rem .8rem}
@@ -1824,6 +1857,7 @@
       this._svg = this._racine.querySelector('svg');
       this._chemin = this._racine.querySelector('.chemin');
       this._brasNav = this._racine.querySelector('.bras-nav');
+      this._brasNav.addEventListener('scroll', () => this._fonduBras(), { passive: true });
       this._pile = [];   // les ciels au-dessus du ciel courant : [{data, id, label, sel, filtre}], la racine en premier
       this._barre = this._racine.querySelector('.barre');
       this._bulle = this._racine.querySelector('.bulle');
@@ -1971,7 +2005,10 @@
     _dessiner() {
       const D = this._data, svg = this._svg;
       if (!D) return;
-      const disp = this._disp = disposer(D, { rayon: Number(this.getAttribute('rayon')) || undefined });
+      // `torsion` (attribut, en multiples de π ; défaut 0,95) : le tour que prend chaque bras. Un ciel qui compte plus de bras ou de nœuds peut
+      // devenir paysage ; régler la torsion le garde en portrait SANS toucher à la disposition des autres ciels (absent ou non fini : défaut).
+      const brut = this.getAttribute('torsion'), tors = brut != null && brut.trim() !== '' ? Number(brut) : NaN;   // vide ou illisible : le défaut (Number('') vaudrait 0)
+      const disp = this._disp = disposer(D, { rayon: Number(this.getAttribute('rayon')) || undefined, torsion: Number.isFinite(tors) ? tors * Math.PI : undefined });
       svg.textContent = '';
       const defs = el('defs', {}, svg);
       const monde = el('g', { class: 'monde' }, svg);   // tout le ciel : c'est lui qui grossit ou s'efface quand on change d'étage
@@ -2092,13 +2129,17 @@
     // deviennent des boutons de 44 px sous le ciel, les étoiles grossissent pour le doigt. Un ciel enfant garde son cadre.
     // Il faut un ÉCRAN étroit, pas seulement un hôte étroit : la page Focus borne la largeur du ciel à sa hauteur d'écran (309 px sur un bureau de 700 px de haut),
     // et le mode compact y a poussé des boutons sous le ciel, hors du premier écran (mesuré par test_landing_e2e d'aiame-focus). Écran : 600 px de large au plus.
-    _etroitHote() { return !this._pile.length && (this.clientWidth || this._svg.clientWidth || 700) < 480 && (!window.matchMedia || window.matchMedia('(max-width: 600px)').matches); }
+    // Une seule ligne de boutons de bras, qui défile : le panneau fixe de la page (42 % de l'écran) couvre le bas, et trois lignes passaient dessous
+    // (mesuré sur focus.dev.aiame.fr). La ligne s'estompe à droite tant qu'il reste des boutons hors écran.
+    _fonduBras() { const n = this._brasNav; n.classList.toggle('deborde', !n.hidden && n.scrollWidth - n.clientWidth - n.scrollLeft > 2); }
+    _etroitHote() { return (this.clientWidth || this._svg.clientWidth || 700) < 480 && (!window.matchMedia || window.matchMedia('(max-width: 600px)').matches); }
     _viewBox() {
       const disp = this._disp;
       if (!disp) return;
       this._compact = this._etroitHote();
       this._svg.classList.toggle('compact', this._compact);
       this._brasNav.hidden = !this._compact || !this._brasNav.firstChild;
+      this._fonduBras();
       let ids = this._cadre ? Array.from(this._cadre).filter(id => disp.pos[id]) : null;
       if (ids && ids.length) {
         const xs = ids.map(id => disp.pos[id].x), ys = ids.map(id => disp.pos[id].y);
@@ -2179,8 +2220,9 @@
       if (!w) return;
       const k = w / this._vb[2];
       // texte lisible à toute largeur : ~12 px écran, borné pour ne pas envahir un petit ciel
-      this._svg.style.setProperty('--fs', f1(Math.min(24, Math.max(11, 12 / k))) + 'px');
-      this._svg.classList.toggle('etroit', k < 0.62 && !this._cadre);
+      // compact, ciel ENFANT : le texte se lit à ~9,5 px d'écran au moins (le plafond de 24 unités le laissait à ~6 px dans un ciel de 18 étoiles sur un téléphone). Pas pour la racine : la galaxie (53 noms) y voyait ses noms se chevaucher à 390 px
+      this._svg.style.setProperty('--fs', f1(this._compact && this._pile.length ? Math.max(11, 9.5 / k) : Math.min(24, Math.max(11, 12 / k))) + 'px');
+      this._svg.classList.toggle('etroit', k < 0.62 && w < 520 && !this._cadre);
       // compact : l'étoile se voit à ~5 px d'écran au moins, et se touche à 16 px de rayon (cible de 32 px) — jamais plus petite que sa taille
       this._svg.querySelectorAll('.n').forEach(g => {
         const r0 = parseFloat(g.dataset.r), c = g.querySelector('.coeur'), z = g.querySelector('.cible');
@@ -2189,6 +2231,7 @@
         z.setAttribute('r', f1(this._compact ? Math.max(r0, 16 / k) : r0));
       });
       this._eclaircir();
+      this._fonduBras();
     }
     // Un nom de bras (AGIR, DEMAIN…) est posé au bout de son bras ; il ne recouvre ni une étoile ni un autre nom de bras, et garde ~8 px d'écran
     // de marge (mesuré : « les faits » posé SUR une étoile dans un ciel de huit bras). Il glisse le long de son bras (puis de côté) vers la place
@@ -2398,6 +2441,8 @@
       const sel = this._sel;
       const ok = (id) => (!this._focus || this._focus.has(id)) && (!this._ids || this._ids.has(id));   // focus de l'hôte ET filtre de l'utilisateur
       const filtre = !!(this._focus || this._ids);
+      const avant = this._svg.classList.contains('filtre');
+      this._svg.classList.toggle('filtre', filtre);
       this._svg.querySelectorAll('.n').forEach(g => {
         const n = this._index[g.dataset.id];
         g.classList.toggle('sel', n.id === sel);
@@ -2421,6 +2466,8 @@
         p.classList.toggle('hi', touche);
       });
       this._reinit.hidden = !(this._ids || this._filtre.tags.length || this._filtre.q || sel || this._etatHote);
+      // les noms qui s'affichent ou se taisent changent avec le filtre : on replace (un nom jamais affiché n'avait pas de place calculée)
+      if (this._svg.classList.contains('etroit') && (filtre || avant) && this._vb) this._eclaircir();
     }
   }
   AiameAtlas.disposer = disposer;
@@ -2430,11 +2477,12 @@
 </script>
 <script id="donnees" type="application/json">{
 "date":"2026-10-12",
-"genere_le":"2026-10-19",
+"genere_le":"2026-10-23",
 "org":"aiame-fr",
 "missions":{
 "doctrine":"Ce qu'AIAME EST et ce qui le garde : doctrine canonique, décisions, mémoire, provenance — puis le triangle doctrine → red → guard qui vérifie que les produits tiennent la doctrine et que le vérificateur tient, et la vitrine qui la montre. Tout le reste en est extrait.",
 "corpus":"Les dépôts de documentation : textes, décisions, spécifications, mémoire — ni API, ni web. Ils se lisent ; leurs scripts (garde-fous, contrôles) servent le texte, ils ne forment pas un service.",
+"equilibre-calme":"Branche à venir (teinte rouge) : deux instruments déjà dans le workspace, Équilibre (la dette et le solde qui la stabilise, sans chiffre inventé) et Calme (le 17 octobre côte à côte : demandé, annoncé, mesuré), pas encore des dépôts. Leurs étoiles sont creuses : à venir, jamais présentées comme livrées.",
 "socle":"Le cœur partagé : services et bibliothèques transversaux consommés par les produits (auth, stockage, RAG, planification, voix, conformité) — vendorés avec somme de contrôle ou servis réseau privé, jamais un import live.",
 "e3-erp":"Organe de revenu (FORK 2026-07-28) : augmentation souveraine d'ERP pour TPE/PME — la plateforme et ses cartes.",
 "e3-vertical":"Produits E3 à domaine métier propre, construits sur le socle — avec ou sans surface publique : une surface publique est une étiquette (web:true), pas une branche.",
@@ -2874,6 +2922,33 @@
 "etiquettes":{"branch": "e3-vertical", "layer": "product", "status": "spike", "web": "false", "api": "true", "tests": "true", "llm": "none", "vendored": "true"},
 "divulgation":true,
 "manques_n":8
+},
+"aiame-focus-couleurs":{
+"repo":"aiame-focus-couleurs",
+"nom_public":"Couleurs",
+"essence_fr":"Le dossier de la série Focus sur la République, son drapeau, ses textes et ses repères, lus à la source : une page citoyenne statique, sans API, en ligne sur focus.dev.aiame.fr/couleurs/. 21 repères datés, le drapeau, la devise, les désaccords entre sources, les onze Constitutions de 1791 à 1958 (phrases citées mot pour mot, vérifiées comme sous-chaînes exactes), une section « Étymologie et définitions » repliée par défaut, et un bandeau qui dit ce qui a été demandé et fait. Descriptive : elle ne juge personne. Brouillon publié en cours de construction ; relecture par une personne : en cours.",
+"essence_en":"The Focus series dossier on the Republic, its flag, its texts and its landmarks, read from the source: a static citizen page, no API, online at focus.dev.aiame.fr/couleurs/. 21 dated landmarks, the flag, the motto, the disagreements between sources, the eleven Constitutions from 1791 to 1958 (sentences quoted word for word, checked as exact substrings), an 'Etymology and definitions' section collapsed by default, and a banner saying what was asked for and done. Descriptive: it judges no one. A draft published while under construction; review by a person: in progress.",
+"recit_fr":"Le dépôt a été créé le 2026-10-20 pour porter un dossier, alors nommé « Patrie » et rebaptisé « Couleurs » le 2026-10-22, dans la branche France de la série Focus, après l'étude interne du workspace sur les républiques et le drapeau et sa recherche d'étymologie. Le premier dossier a été fusionné le 2026-10-20 ; depuis, une piste de frise commune « République et drapeau », les onze Constitutions et un bandeau des travaux ont suivi (15 demandes de fusion au 2026-10-23). La page est suivie par le service de synchronisation de la vitrine Focus, qui suit la branche main.",
+"recit_en":"The repository was created on 2026-10-20 to carry a dossier, then named 'Patrie' and renamed 'Couleurs' on 2026-10-22, in the France branch of the Focus series, after the internal workspace study on the republics and the flag and its etymology research. The first dossier was merged on 2026-10-20; since then a shared timeline lane 'République et drapeau', the eleven Constitutions and a banner of the work done have followed (15 merge requests as of 2026-10-23). The page is followed by the Focus showcase's synchronisation service, which tracks the main branch.",
+"capacites":[{"nom_fr": "Dépôt privé créé avec les réglages de la flotte (branches fusionnées supprimées, Actions désactivées, alertes de vulnérabilité)", "nom_en": "Private repository created with the fleet settings (merged branches deleted, Actions disabled, vulnerability alerts)", "statut": "prouvé", "preuve": "gh api repos/aiame-fr/aiame-focus-patrie (nom d'alors) le 2026-10-20 : private true, delete_branch_on_merge true ; actions/permissions enabled false ; vulnerability-alerts 204."}, {"nom_fr": "Page citoyenne « Couleurs » (drapeau, repères, devise, Constitutions, étymologie repliée)", "nom_en": "Citizen page 'Couleurs' (flag, landmarks, motto, Constitutions, collapsed etymology)", "statut": "prouvé", "preuve": "curl https://focus.dev.aiame.fr/couleurs/ le 2026-10-23 : HTTP 200, x-robots-tag: noindex, nofollow ; data.json : 21 repères, 3 repères de drapeau, une section « constitutions » (11 textes, relevé et longueur), 35 sources, bandeau de 14 travaux, relecture « en cours »."}, {"nom_fr": "Déploiement sur focus.dev.aiame.fr", "nom_en": "Deployment on focus.dev.aiame.fr", "statut": "prouvé", "preuve": "Mesuré le 2026-10-23 : le contenu de la fusion aiame-focus-couleurs#15 (14e ligne du bandeau) est servi après une synchronisation forcée par le propriétaire (make force-focus-sync, auditée) ; la synchronisation normale suit main toutes les 30 minutes, 06 h–22 h (Paris)."}, {"nom_fr": "Citations de Constitutions vérifiées mot pour mot (34 phrases, chaque citation affirmée comme sous-chaîne exacte du texte source)", "nom_en": "Constitution quotations verified word for word (34 sentences, each quotation asserted as an exact substring of the source text)", "statut": "prouvé", "preuve": "backend/tests/test_snapshot.py (11 tests) et frontend/tests/render.test.js (31 tests) verts le 2026-10-22/23 ; frontend/tests/mutations.check.sh (47 mutations) : chaque garde vue échouer."}],
+"pile":["Python (construction du instantané, gardes)", "JavaScript sans dépendance (rendu), page statique", "aucun appel réseau à l'exécution"],
+"zero_llm":"oui : aucun modèle de langage à l'exécution, la page est statique. À dire : le dossier est construit avec l'aide d'une intelligence artificielle (Claude, d'Anthropic), à la demande d'AIAME, et le bandeau de la page le dit.",
+"souverainete_fr":"Page statique servie par la vitrine Focus ; aucune donnée personnelle, aucun appel réseau à l'exécution, pas de pisteur.",
+"souverainete_en":"Static page served by the Focus showcase; no personal data, no network call at run time, no tracker.",
+"consomme":[],
+"surface_publique":{"url": "https://focus.dev.aiame.fr/couleurs/"},
+"doctrine":["GF-1", "GF-2", "GF-3", "GF-4", "GF-5"],
+"dates":{"creation": "2026-10-20", "jalon": "2026-10-23 : dossier en ligne sur focus.dev.aiame.fr/couleurs/, 15 demandes de fusion, bandeau de 14 travaux."},
+"manques":[],
+"tests":{"fichiers": 3, "fonctions": 42},
+"surprise_fr":"",
+"surprise_en":"",
+"mission":"e3-vertical",
+"domaine":"dossiers citoyens en chiffres sourcés (série « Focus ») — la République, son drapeau, ses textes et ses repères",
+"statut":"spike",
+"etiquettes":{"branch": "e3-vertical", "layer": "product", "status": "spike", "web": "true", "api": "false", "tests": "true", "llm": "none", "vendored": "false"},
+"divulgation":true,
+"manques_n":5
 },
 "aiame-focus-lycees":{
 "repo":"aiame-focus-lycees",
@@ -3875,10 +3950,26 @@
 "manques_n":1
 }
 },
+"avenir":{
+"calme":{
+"mission":"equilibre-calme",
+"nom_public":"Calme",
+"outil":"tools/focus-calme",
+"domaine":"le 17 octobre 2026 : ce qui est demandé, annoncé et mesurable, côte à côte",
+"pourquoi":"Instrument du workspace (tools/focus-calme) qui n'est pas encore un dépôt : une page unique, sans traqueur, qui ne prend pas parti. Étoile à venir : aucun dépôt, rien de publié (décision humaine, règle 10)."
+},
+"equilibre":{
+"mission":"equilibre-calme",
+"nom_public":"Équilibre",
+"outil":"tools/equilibre",
+"domaine":"dette publique : le solde qui la stabiliserait, et l'écart qui reste",
+"pourquoi":"Instrument du workspace (tools/equilibre) qui n'est pas encore un dépôt : modèle comptable de la dette, calé sur les prévisions officielles, sans chiffre inventé.. Étoile à venir : aucun dépôt, rien de déployé ni de publié."
+}
+},
 "facettes":{
 "branch":{
+"e3-vertical":13,
 "socle":13,
-"e3-vertical":12,
 "doctrine":8,
 "e3-erp":8,
 "corpus":5,
@@ -3887,7 +3978,7 @@
 "infra":1
 },
 "layer":{
-"product":22,
+"product":23,
 "core":13,
 "doctrine":8,
 "docs":5,
@@ -3896,7 +3987,7 @@
 },
 "status":{
 "vivant":23,
-"spike":17,
+"spike":18,
 "deploye":8,
 "beta-interne":1,
 "hors-perimetre":1,
@@ -3906,22 +3997,22 @@
 },
 "web":{
 "false":42,
-"true":11
+"true":12
 },
 "live":{
 "true":7,
 "paused":4
 },
 "api":{
-"false":33,
+"false":34,
 "true":20
 },
 "tests":{
-"true":45,
+"true":46,
 "false":8
 },
 "llm":{
-"none":41,
+"none":42,
 "na":5,
 "optional":4,
 "local":2,
@@ -3929,7 +4020,7 @@
 },
 "vendored":{
 "true":48,
-"false":5
+"false":6
 }
 },
 "liens":[
@@ -5905,6 +5996,7 @@
 
   // ── données pour le composant : la page traduit son modèle, le composant ne connaît que noeuds/groupes/liens ──
   const repos = Object.keys(D.depots).sort();
+  const avenir = Object.keys(D.avenir || {}).sort();   // étoiles creuses : des instruments, pas des dépôts (classification.json « a_venir »)
   const LIBELLES = {
     fr: {recherche:'Filtrer : nom, domaine, clé:valeur (web:true, layer:core, -live:true)…', etiquettes:'Étiquettes', reinit:'Tout réinitialiser', aucun:'aucun résultat', retirer:'Retirer', sur:'sur', racine:'Galaxie', entrer:'entrer', etoiles:'capacités', plus:'de plus'},
     en: {recherche:'Filter: name, domain, key:value (web:true, layer:core, -live:true)…', etiquettes:'Tags', reinit:'Reset all', aucun:'no result', retirer:'Remove', sur:'of', racine:'Galaxy', entrer:'enter', etoiles:'capabilities', plus:'more'},
@@ -5936,7 +6028,8 @@
       // téléphone : un point sans nom ne dit rien à qui ne peut pas survoler. Les dépôts qui ont une SURFACE PUBLIQUE (web:true) gardent leur nom
       // en ciel étroit, en plus des « déployés » (grands) ; les autres le gagnent au toucher. Le choix est ici, dans la donnée, pas dans le composant.
       nomme: !!(d.etiquettes && String(d.etiquettes.web) === 'true'),
-      enfant: avecEnfants ? cielDepot(r) : null}; }),
+      enfant: avecEnfants ? cielDepot(r) : null}; }).concat(avenir.map(k => { const a = D.avenir[k]; return {id: k, label: a.nom_public, titre: a.domaine, groupe: a.mission, taille: 6,
+      ordre: 0, creux: true, etiquettes: {branch: a.mission, status: 'à venir'}, texte: [k, a.nom_public, a.domaine, a.pourquoi].join(' ')}; })),
     liens: D.liens.filter(l => l.source !== 'internet').map(l => ({source: l.source, cible: l.cible, type: l.type, fleche: l.type === 'vérifie' || l.type === 'finance'})),
   });
   const atlas = document.getElementById('atlas');
@@ -6015,6 +6108,13 @@
   // ── panneau : l'essentiel d'abord, la fiche complète sur demande ──
   function panneau(r) {
     const d = D.depots[r], pan = document.getElementById('panneau');
+    if (!d && D.avenir && D.avenir[r]) {   // étoile creuse : un instrument annoncé, aucun dépôt, aucune preuve à montrer
+      const a = D.avenir[r];
+      pan.innerHTML = `<button type="button" class="fermer" aria-label="${T('fermer')}" title="${T('fermer')} (Échap)">×</button><p class="eyebrow"><span class="mission-dot" data-mission="${esc(a.mission)}"></span> ${esc(a.mission)} · ${etat.lang === 'en' ? 'upcoming' : 'à venir'}</p>
+        <h3 class="p-nom">${esc(a.nom_public)}</h3><p class="p-essence">${esc(a.domaine)}</p><p class="p-essence">${esc(a.pourquoi)}</p>`;
+      pan.querySelector('.fermer').addEventListener('click', lacher);
+      return;
+    }
     if (!d) return;
     const caps = d.capacites || [];
     const n = (s) => caps.filter(c => c.statut === s).length;
@@ -6044,7 +6144,7 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
   function choisir(r, defiler) {
-    if (!D.depots[r]) return;
+    if (!D.depots[r] && !(D.avenir && D.avenir[r])) return;
     // depuis l'intérieur d'un dépôt (liste, lien profond) : on ressort d'abord, puis on choisit sur la galaxie
     if (atlas.profondeur) { atlas.addEventListener('atlas-niveau', () => choisir(r, defiler), { once: true }); atlas.remonter(atlas.profondeur); return; }
     etat.sel = r; atlas.selectionner(r); panneau(r);
